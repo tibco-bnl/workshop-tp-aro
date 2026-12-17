@@ -39,3 +39,4 @@ exclude:
   - "*.yaml"
   - LICENSE
   - support.md
+  - CLAUDE.md
