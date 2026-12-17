@@ -88,10 +88,10 @@ export TP_LOGSERVER_PASSWORD=""
 # CONTAINER REGISTRY VARIABLES
 # ========================================
 # Container Registry variables (shared by both Control Plane and Data Plane)
-export TP_CONTAINER_REGISTRY_URL="csgprdusw2reposaas.jfrog.io" # Current TIBCO Platform image registry
+export TP_CONTAINER_REGISTRY_URL="csgprduswrepoedge.jfrog.io" # TIBCO default registry (US); EU: csgprdeuwrepoedge.jfrog.io. Use the registry issued for your TIBCO account
 export TP_CONTAINER_REGISTRY_USER=""                          # Replace with your container registry username
 export TP_CONTAINER_REGISTRY_PASSWORD=""                      # Replace with your container registry password
-export TP_CONTAINER_REGISTRY_REPOSITORY="tibco-platform-docker-dev" # Current TIBCO Platform image repository
+export TP_CONTAINER_REGISTRY_REPOSITORY="tibco-platform-docker-prod" # TIBCO default image repository; replace with your private mirror repository when applicable
 
 # ========================================
 # HELM CHART CONFIGURATION VARIABLES

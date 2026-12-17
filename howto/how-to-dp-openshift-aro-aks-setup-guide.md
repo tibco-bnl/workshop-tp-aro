@@ -589,7 +589,7 @@ helm upgrade --install -n dp1 dp-configure-namespace tibco-platform-public/dp-co
     --set global.tibco.containerRegistry.url=<your-registry-url> \
     --set global.tibco.containerRegistry.username=<your-registry-username> \
     --set global.tibco.containerRegistry.password=<your-registry-password> \
-    --set global.tibco.containerRegistry.repository=tibco-platform-docker-dev \
+    --set global.tibco.containerRegistry.repository=tibco-platform-docker-prod \
     --set global.tibco.enableClusterScopedPerm=true
 ```
 
@@ -606,7 +606,7 @@ helm upgrade --install dp-core-infrastructure -n dp1 tibco-platform-public/dp-co
     --set tp-tibtunnel.connect.url=<your-tibtunnel-url> \
     --set global.tibco.serviceAccount=sa \
     --set global.tibco.containerRegistry.url=<your-registry-url> \
-    --set global.tibco.containerRegistry.repository=tibco-platform-docker-dev \
+    --set global.tibco.containerRegistry.repository=tibco-platform-docker-prod \
     --set global.proxy.noProxy='' \
     --set global.logging.fluentbit.enabled=true
 ```

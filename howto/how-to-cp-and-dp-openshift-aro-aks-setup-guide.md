@@ -779,10 +779,10 @@ export TP_LOGSERVER_PASSWORD=""
 # CONTAINER REGISTRY VARIABLES
 # ========================================
 ## Container Registry variables (shared by both Control Plane and Data Plane)
-export TP_CONTAINER_REGISTRY_URL="csgprdusw2reposaas.jfrog.io" # TIBCO Platform registry for current releases; verify region-specific access
+export TP_CONTAINER_REGISTRY_URL="csgprduswrepoedge.jfrog.io" # TIBCO default registry (US); EU: csgprdeuwrepoedge.jfrog.io. Use the registry issued for your TIBCO account
 export TP_CONTAINER_REGISTRY_USER="" # replace with your container registry username
 export TP_CONTAINER_REGISTRY_PASSWORD="" # replace with your container registry password
-export TP_CONTAINER_REGISTRY_REPOSITORY="tibco-platform-docker-dev" # replace with your private mirror repository when applicable
+export TP_CONTAINER_REGISTRY_REPOSITORY="tibco-platform-docker-prod" # TIBCO default; replace with your private mirror repository when applicable
 
 # ========================================
 # HELM CHART CONFIGURATION VARIABLES
@@ -2651,7 +2651,7 @@ helm upgrade --install -n dp1 dp-configure-namespace tibco-platform-public/dp-co
     --set global.tibco.containerRegistry.url=<your-registry-url> \
     --set global.tibco.containerRegistry.username=<your-registry-username> \
     --set global.tibco.containerRegistry.password=<your-registry-password> \
-    --set global.tibco.containerRegistry.repository=tibco-platform-docker-dev \
+    --set global.tibco.containerRegistry.repository=tibco-platform-docker-prod \
     --set global.tibco.enableClusterScopedPerm=true
 ```
 
@@ -2666,7 +2666,7 @@ helm upgrade --install dp-core-infrastructure -n dp1 tibco-platform-public/dp-co
     --set tp-tibtunnel.connect.url=<your-tibtunnel-url> \
     --set global.tibco.serviceAccount=sa \
     --set global.tibco.containerRegistry.url=<your-registry-url> \
-    --set global.tibco.containerRegistry.repository=tibco-platform-docker-dev \
+    --set global.tibco.containerRegistry.repository=tibco-platform-docker-prod \
     --set global.proxy.noProxy='' \
     --set global.logging.fluentbit.enabled=true
 ```
