@@ -149,7 +149,7 @@ kubectl get storageclass
 
 | Requirement | Specification | Critical Notes |
 |-------------|--------------|----------------|
-| **Version** | PostgreSQL 16 | Must be version 16 |
+| **Version** | PostgreSQL 17.x | Listed in the 1.23 system requirements (PostgreSQL 16 in 1.22) |
 | **Database Size** | 50 GB initial, 200 GB recommended | Grows with platform usage |
 | **Connection Limit** | Minimum 100 concurrent connections | Default PostgreSQL is 100 |
 | **Extensions Required** | `uuid-ossp` | **Must be enabled before installation** |
@@ -581,7 +581,7 @@ The following are not required for all deployments but apply in specific custome
 
 ### 10.2 Data Plane Registration Connectivity and Certificate Trust
 
-Hybrid connectivity is enabled by default in the Data Plane registration form introduced in 1.21 and carried into 1.22. Disable it only when the Control Plane can reach the Data Plane directly. When disabled, the **Reachable DP URL** must identify the Data Plane `cpdpproxy` service (for example, `http://cpdpproxy.<dp-namespace>.svc.cluster.local`), and the Control Plane must be able to resolve and reach that endpoint. This is not the OpenShift router domain or application hostname.
+Hybrid connectivity is enabled by default in the Data Plane registration form (introduced in 1.21; still the default in 1.23). Disable it only when the Control Plane can reach the Data Plane directly. When disabled, the **Reachable DP URL** must identify the Data Plane `cpdpproxy` service (for example, `http://cpdpproxy.<dp-namespace>.svc.cluster.local`), and the Control Plane must be able to resolve and reach that endpoint. This is not the OpenShift router domain or application hostname.
 
 The **Data Plane Certificate** fields describe a different direction of trust: use the Kubernetes Secret name and key when the Data Plane must trust a custom Control Plane certificate. The registration guide does not describe this as a CA-bundle field for making the Control Plane trust the OpenShift router certificate. Do not extract or provide the ARO `router-ca` on the basis of the older guidance in this checklist; validate any ingress-certificate trust requirement against the current product documentation.
 
@@ -590,7 +590,7 @@ The **Data Plane Certificate** fields describe a different direction of trust: u
 - [ ] If the Control Plane uses a custom certificate, identify the certificate Secret name and key that the Data Plane must trust.
 - [ ] Keep the OpenShift Router ingress configuration and required `tp-scc` grants; these do not substitute for the Reachable DP URL or certificate trust settings.
 
-> **Reference:** [Registering a Kubernetes Cluster — TIBCO Platform 1.22](https://docs.tibco.com/pub/platform-cp/1.22.0/doc/html/UserGuide/registering-an-existing-kubernetes-cluster.htm)
+> **Reference:** [Registering a Kubernetes Cluster — TIBCO Platform 1.23](https://docs.tibco.com/pub/platform-cp/1.23.0/doc/html/UserGuide/registering-an-existing-kubernetes-cluster.htm)
 
 ### 10.3 PostgreSQL SSL Certificate
 
@@ -746,17 +746,17 @@ TIBCO Platform supports the following ingress controllers:
 
 | Ingress Controller | Version | Notes |
 |-------------------|---------|-------|
-| **Traefik** | 3.3.4 | Supported ingress controller |
+| **Traefik** | 3.7.13 | Supported ingress controller |
 | **OpenShift Router** | ocp-v4.0 | For OpenShift/ARO clusters |
 
 #### Data Plane Ingress Controllers
 
 | Ingress Controller | Version | Use Case |
 |-------------------|---------|----------|
-| **Traefik** | 3.3.4 | Data Plane services and apps |
+| **Traefik** | 3.7.13 | Data Plane services and apps |
 | **Kong** | 2.33.3 | **BusinessWorks Container Edition and Flogo apps only** |
 | **OpenShift Router** | ocp-v4.0 | OpenShift Data Plane only (default ingress controller) |
-| **HAProxy** | 1.47.3 | Listed in the 1.22 system requirements for Data Plane and capabilities |
+| **HAProxy** | 1.47.3 | Listed in the 1.23 system requirements for Data Plane and capabilities |
 
 ### Control Plane Requirements
 
@@ -768,7 +768,7 @@ TIBCO Platform supports the following ingress controllers:
 | **Load Balancer** | External Load Balancer with public IP (for managed clusters) |
 | **Wildcard Domain Support** | Must allow wildcard domains and inter-namespace ingress routing |
 
-> **⚠️ Important**: NGINX Ingress Controller was deprecated from TIBCO Control Plane 1.10.0 and its usage was **removed from TIBCO Operated Control Plane in 1.22.0**. TIBCO no longer officially supports or recommends it with TIBCO Control Plane and Data Planes, and it is not listed in the 1.22 system requirements. Use the OpenShift Router on ARO. (NGINX Gateway Fabric, a Gateway API controller, is a different product and remains listed.)
+> **⚠️ Important**: NGINX Ingress Controller was deprecated from TIBCO Control Plane 1.10.0 and its usage was **removed from TIBCO Operated Control Plane in 1.22.0**. TIBCO no longer officially supports or recommends it with TIBCO Control Plane and Data Planes, and it is not listed in the 1.23 system requirements. Use the OpenShift Router on ARO. (NGINX Gateway Fabric, a Gateway API controller, is a different product and remains listed.)
 
 #### OpenShift-Specific Configuration
 
@@ -816,7 +816,7 @@ Please complete this checklist and return to TIBCO implementation team **at leas
 
 ### Database (Control Plane Only)
 
-- [ ] PostgreSQL 16 is available (on-prem or managed service)
+- [ ] PostgreSQL 17.x is available (on-prem or managed service)
 - [ ] Database endpoint, port, and credentials documented
 - [ ] Master user has database creation privileges verified
 - [ ] Database is accessible from cluster nodes/pods
@@ -920,7 +920,7 @@ If you encounter any challenges completing these prerequisites, please contact:
 - 24+ CPU cores total
 - 96+ GB RAM total
 - 150+ GB storage (RWX + RWO)
-- PostgreSQL 16 database
+- PostgreSQL 17.x database
 
 **Data Plane Cluster:**
 - 2+ worker nodes
@@ -934,7 +934,7 @@ If you encounter any challenges completing these prerequisites, please contact:
 - 4-core CPU processor
 - 8 GB RAM
 - 20 GB disk space
-- Ingress Controller: Traefik, HAProxy, or OpenShift Router (see the 1.22 system requirements for Control Tower data planes)
+- Ingress Controller: Traefik, HAProxy, OpenShift Router, or ALB (AWS Load Balancer) (see the 1.23 system requirements for Control Tower data planes)
 - Storage class for Hawk Console persistence
 - Observability: Prometheus (metrics), ElasticSearch (traces)
 

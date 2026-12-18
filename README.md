@@ -1,16 +1,27 @@
 # TIBCO Platform on Azure Red Hat OpenShift (ARO) Workshop
 
-> **Current Release:** [v1.22.0](./releases/v1.22.0) | **TIBCO Platform CP Version:** 1.22.0
+> **Current Release:** [v1.23.0](./releases/v1.23.0) | **TIBCO Platform CP Version:** 1.23.0
 > 📋 **Release History:** See `releases` folder for all versions  
-> 🔄 **Upgrading from 1.18.0?** Upgrade to 1.19.0, then 1.20.0, then 1.21.0, then 1.22.0 ([1.22.0 upgrade guidance](./releases/v1.22.0#upgrade-from-1210))
+> 🔄 **Upgrading from 1.18.0?** Upgrade to 1.19.0, then 1.20.0, then 1.21.0, then 1.22.0, then 1.23.0 ([1.23.0 upgrade guidance](./releases/v1.23.0#upgrade-from-1220))
 
 This repository provides comprehensive guides and resources for deploying **TIBCO Platform** on **Azure Red Hat OpenShift (ARO)** clusters. It covers multiple deployment scenarios from basic ARO cluster setup to full Control Plane and Data Plane deployments with observability.
 
 ## 🎯 Version Selection
 
-**⚠️ Important:** TIBCO Platform 1.22.0 adds the Application Operator permission, application log download, infrastructure resource customization, Amazon Bedrock and EMS MCP support in TESSA, and BW5/BW6 alert categories, and removes NGINX Ingress Controller usage from TIBCO Operated Control Plane. Upgrades go one minor version at a time. Choose the appropriate documentation for your deployment:
+**⚠️ Important:** TIBCO Platform 1.23.0 adds multiple global container registries, custom PromQL alerts with alert actions, Audit History, license and OAuth token expiration alerts, AWS ALB ingress support, self-hosted TESSA, the BusinessConnect (Container) capability, and Kubernetes 1.37 certification, and removes write operations from TESSA. The system requirements now list PostgreSQL 17.x. Upgrades go one minor version at a time. Choose the appropriate documentation for your deployment:
 
-### 🌟 Version 1.22.0 (Current - Recommended for New Deployments)
+### 🌟 Version 1.23.0 (Current - Recommended for New Deployments)
+- ✅ **Multiple container registries**: define several global registries (one is the default) and pick one per Data Plane at registration or later; the upgrade migrates your existing registry to a global registry named `subscription`
+- ✅ **Alerts**: custom PromQL alert rules with up to five actions, license expiration alerts, and OAuth token expiration alerts
+- ✅ **Audit History**: records Control Plane activity from the UI, CLI, MCP, and API
+- ✅ **TESSA**: self-hosted install with the `tibco-cp-ai-agent` chart, custom/EU OpenAI endpoints, Google Vertex AI (Google Cloud clusters only), and file upload; write operations are removed
+- ✅ **Capability updates**: BusinessConnect (Container) provisioning, BW5/BW6 Containers Not Ready and Restart Count alerts, BW5 Containers transactions and graceful shutdown, Flogo upgrade from a build zip
+- ✅ **Requirements**: Kubernetes 1.37 certified, PostgreSQL 17.x, Traefik 3.7.13; the OpenShift Router (`ocp-v4.0`) remains the ARO ingress
+- ✅ **Upgrade assistant**: `scripts/1.23.0/upgrade.sh` requires a deployed 1.22.0 Control Plane and defines no value transformations
+- 📘 [Quick Reference (v1.23)](./howto/v1.23/QUICK-REFERENCE)
+- 📋 [Release Notes (v1.23.0)](./releases/v1.23.0)
+
+### 📦 Version 1.22.0 (Previous Release)
 - ✅ **Application Operator permission**: start, stop, restart, scale, and set environment variables (no delete), optionally scoped to a Data Plane namespace
 - ✅ **Application log download**: history logs as text/CSV and real-time logs as text from the Control Plane UI
 - ✅ **Infrastructure resource customization**: override CPU, memory, and storage for Data Plane infrastructure components with a YAML editor
@@ -21,7 +32,7 @@ This repository provides comprehensive guides and resources for deploying **TIBC
 - 📘 [Quick Reference (v1.22)](./howto/v1.22/QUICK-REFERENCE)
 - 📋 [Release Notes (v1.22.0)](./releases/v1.22.0)
 
-### 📦 Version 1.21.0 (Previous Release)
+### 📦 Version 1.21.0 (Earlier Release)
 - ✅ **Per-Data-Plane hybrid connectivity**: enable or disable connectivity per Data Plane and register an existing ingress or Gateway API controller
 - ✅ **Custom registry Secret**: use a Kubernetes Secret instead of username/password during cluster registration; create it in each relevant Data Plane namespace
 - ✅ **Native Control Tower (Preview)**: manage supported Linux x86_64 hosts without Kubernetes or containers
@@ -97,11 +108,12 @@ This repository provides comprehensive guides and resources for deploying **TIBC
 - 📋 [Release Notes (v1.14.0)](./releases/v1.14.0)
 
 ### 🔄 Upgrading Between Versions
+- **From v1.22.0 → v1.23.0**: Direct upgrade supported by the 1.23.0 assistant (`scripts/1.23.0/upgrade.sh`); it requires a deployed 1.22.0 Control Plane. See [1.23.0 Release Notes](./releases/v1.23.0#upgrade-from-1220)
 - **From v1.21.0 → v1.22.0**: Direct upgrade supported by the 1.22.0 assistant (`scripts/1.22.0/upgrade.sh`); it requires a deployed 1.21.0 Control Plane. See [1.22.0 Release Notes](./releases/v1.22.0#upgrade-from-1210)
 - **From v1.20.0 → v1.21.0**: Direct upgrade supported by the 1.21.0 assistant (`scripts/1.21.0/upgrade.sh`); it requires a deployed 1.20.0 Control Plane. See [1.21.0 Release Notes](./releases/v1.21.0#upgrade-from-1200)
 - **From v1.19.0 → v1.20.0**: Direct upgrade supported (`scripts/1.20.0/upgrade.sh`). See [1.20.0 Release Notes](./releases/v1.20.0#upgrade-path-from-v1190)
 - **From v1.18.0 → v1.19.0**: Direct upgrade supported (`scripts/1.19.0/upgrade.sh`); remove `createDeprecatedPolicies` first. See [1.19.0 Release Notes](./releases/v1.19.0#upgrade-path-from-v1180)
-- **From v1.18.0 → v1.22.0**: Not supported directly. Upgrade to 1.19.0, then 1.20.0, then 1.21.0, then 1.22.0 (or follow the official sequential upgrade guidance in `tp-helm-charts`)
+- **From v1.18.0 → v1.23.0**: Not supported directly. Upgrade to 1.19.0, then 1.20.0, then 1.21.0, then 1.22.0, then 1.23.0 (or follow the official sequential upgrade guidance in `tp-helm-charts`)
 - **From v1.17.0 → v1.18.0**: Direct upgrade supported. See [1.18.0 Release Notes](./releases/v1.18.0#upgrade-path-from-v1170)
 - **From v1.16.0 → v1.17.0**: Direct upgrade supported. See [1.17.0 Release Notes](./releases/v1.17.0#upgrade-path)
 - **From v1.15.0 → v1.16.0**: Direct upgrade supported. See [1.16.0 Release Notes](./releases/v1.16.0#upgrade-path)
@@ -124,11 +136,15 @@ Configure comprehensive monitoring and logging using Prometheus and Elastic Stac
 
 ### 🏗️ Version-Specific Setup Guides
 
-#### Version 1.22.0 (Current Release)
+#### Version 1.23.0 (Current Release)
+- **[Quick Reference Guide (v1.23)](./howto/v1.23/QUICK-REFERENCE)** — upgrade order, chart versions, ARO SCC checks, and 1.23 operational changes
+- **[Release Notes (v1.23.0)](./releases/v1.23.0)** — release features, chart artifacts, requirements, upgrade assistant, and known issues
+
+#### Version 1.22.0 (Previous Release)
 - **[Quick Reference Guide (v1.22)](./howto/v1.22/QUICK-REFERENCE)** — upgrade order, chart versions, ARO SCC checks, and 1.22 operational changes
 - **[Release Notes (v1.22.0)](./releases/v1.22.0)** — release features, chart artifacts, requirements, upgrade assistant, and known issues
 
-#### Version 1.21.0 (Previous Release)
+#### Version 1.21.0 (Earlier Release)
 - **[Quick Reference Guide (v1.21)](./howto/v1.21/QUICK-REFERENCE)** — upgrade order, chart versions, ARO SCC checks, and 1.21 operational changes
 - **[Release Notes (v1.21.0)](./releases/v1.21.0)** — release features, chart artifacts, requirements, upgrade assistant, and known issues
 
@@ -165,7 +181,7 @@ Configure comprehensive monitoring and logging using Prometheus and Elastic Stac
 **[📖 Quick Reference Guide (v1.17)](./howto/v1.17/QUICK-REFERENCE)** and **[📖 Documentation Summary (v1.17)](./howto/v1.17/DOCUMENTATION-SUMMARY)**
 
 **[📖 How to Set Up ARO Cluster with Control Plane and Data Plane](./howto/how-to-cp-and-dp-openshift-aro-aks-setup-guide)**
-- 🎯 **Scope**: Complete TIBCO Platform CP + DP deployment on ARO (shared baseline, includes hardened SCC configuration; use the [1.22 release notes](./releases/v1.22.0) and Control Plane-generated commands for the current charts)
+- 🎯 **Scope**: Complete TIBCO Platform CP + DP deployment on ARO (shared baseline, includes hardened SCC configuration; use the [1.23 release notes](./releases/v1.23.0) and Control Plane-generated commands for the current charts)
 - 🔧 **Features**: Azure environment preparation, PostgreSQL, DNS, certificates, SCC hardening, CP + DP deployment
 - ⏱️ **Duration**: 3-4 hours
 
@@ -234,8 +250,8 @@ Configure comprehensive monitoring and logging using Prometheus and Elastic Stac
 **Comprehensive pre-installation requirements checklist**
 - 🎯 **Scope**: Complete prerequisites for Control Plane and Data Plane installation
 - 🔧 **Features**:
-  - Kubernetes/OpenShift cluster requirements; verify the exact OpenShift version against the official 1.22 system requirements and ARO availability
-  - PostgreSQL 16 database specifications
+  - Kubernetes/OpenShift cluster requirements; verify the exact OpenShift version against the official 1.23 system requirements and ARO availability
+  - PostgreSQL 17.x database specifications (1.23 system requirements)
   - Storage, networking, and DNS requirements
   - Certificate and security requirements
   - Ingress controller compatibility matrix
@@ -273,7 +289,7 @@ Configure comprehensive monitoring and logging using Prometheus and Elastic Stac
 
 #### [📄 Environment Variables Script](./howto/aks-aro-openshift-env-variables.sh)
 **Centralized environment configuration**
-- 🎯 **Scope**: All required environment variables for TIBCO Platform deployment (`CP_TIBCO_CP_BASE_VERSION=1.22.0`)
+- 🎯 **Scope**: All required environment variables for TIBCO Platform deployment (`CP_TIBCO_CP_BASE_VERSION=1.23.0`)
 - 🔧 **Features**:
   - Azure and ARO cluster variables
   - TIBCO Platform specific configurations
@@ -402,10 +418,11 @@ graph TD
 ## 🔗 Additional Resources
 
 ### TIBCO Platform Documentation
+- [TIBCO Platform Control Plane 1.23.0 Documentation](https://docs.tibco.com/pub/platform-cp/1.23.0/doc/html/Default.htm)
 - [TIBCO Platform Control Plane 1.22.0 Documentation](https://docs.tibco.com/pub/platform-cp/1.22.0/doc/html/Default.htm)
 - [TIBCO Platform Control Plane 1.19.0 Documentation](https://docs.tibco.com/pub/platform-cp/1.19.0/doc/html/Default.htm)
 - [TIBCO Platform Official Documentation (latest)](https://docs.tibco.com/pub/platform-cp/latest/doc/html/Default.htm)
-- [TIBCO Platform Proxy Configuration](https://docs.tibco.com/pub/platform-cp/1.22.0/doc/html/UserGuide/updating-proxy-configuration.htm)
+- [TIBCO Platform Proxy Configuration](https://docs.tibco.com/pub/platform-cp/1.23.0/doc/html/UserGuide/updating-proxy-configuration.htm)
 - [TIBCO tp-helm-charts repository](https://github.com/TIBCOSoftware/tp-helm-charts) — [ARO workshop assets](https://github.com/TIBCOSoftware/tp-helm-charts/tree/main/docs/workshop/aro%20(Azure%20Red%20Hat%20OpenShift)) and [upgrade scripts](https://github.com/TIBCOSoftware/tp-helm-charts/tree/main/scripts)
 
 ### Cloud Provider Documentation

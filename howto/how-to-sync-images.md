@@ -47,7 +47,7 @@ This guide covers the official TIBCO synchronization script, safe copy methods f
 - [ ] TIBCO JFrog source registry credentials (default registries: `csgprduswrepoedge.jfrog.io` (US) or `csgprdeuwrepoedge.jfrog.io` (EU); repository `tibco-platform-docker-prod`). Use the registry URL and credentials issued for your TIBCO account
 - [ ] Target registry credentials (OpenShift integrated registry, or private registry)
 - [ ] OpenShift cluster access (`oc whoami` returns a valid user)
-- [ ] `RELEASE_VERSION` — the TIBCO Platform version being deployed (current example: `1.22.0`)
+- [ ] `RELEASE_VERSION` — the TIBCO Platform version being deployed (current example: `1.23.0`)
 
 ### Clone the TIBCO tp-helm-charts Repository
 
@@ -76,7 +76,7 @@ TIBCO provides an official synchronization script at [`scripts/sync-artifacts/sy
 | `SOURCE_REGISTRY_REPO` | Source repository for platform images (script default) | `tibco-platform-docker-prod` |
 | `SOURCE_REGISTRY_USERNAME` | JFrog username | `your-username` |
 | `SOURCE_REGISTRY_PASSWORD` | JFrog password or API token | `your-token` |
-| `RELEASE_VERSION` | Platform version (`major.minor.patch`) | `1.22.0` |
+| `RELEASE_VERSION` | Platform version (`major.minor.patch`) | `1.23.0` |
 | `TARGET_REGISTRY` | Your private registry URL | `myregistry.example.com` |
 
 **Optional:**
@@ -98,7 +98,7 @@ export SOURCE_REGISTRY="csgprduswrepoedge.jfrog.io"
 export SOURCE_REGISTRY_REPO="tibco-platform-docker-prod"
 export SOURCE_REGISTRY_USERNAME="john.doe@company.com"
 export SOURCE_REGISTRY_PASSWORD="AKCp8mnyYZQ..."
-export RELEASE_VERSION="1.22.0"
+export RELEASE_VERSION="1.23.0"
 export TARGET_REGISTRY="registry.apps.ocp-tibco-workshop.example.com"
 export TARGET_REGISTRY_USERNAME="ocp-admin"
 export TARGET_REGISTRY_PASSWORD=""
@@ -141,7 +141,7 @@ The minimalist `busybox tar` binary inside the `bwce-utilities` extraction conta
 
 ## 4. ✅ Safe Image Copy Methods
 
-> **Registry/version note:** The official platform sync uses the TIBCO default registry (`csgprduswrepoedge.jfrog.io` or `csgprdeuwrepoedge.jfrog.io`), repository `tibco-platform-docker-prod` (the `sync-images.sh` default), and the 1.22.0 image manifests. The static TCI plugin-image examples below refer to legacy plugin artifacts; do not use those sample tags as the 1.22 platform bill of materials.
+> **Registry/version note:** The official platform sync uses the TIBCO default registry (`csgprduswrepoedge.jfrog.io` or `csgprdeuwrepoedge.jfrog.io`), repository `tibco-platform-docker-prod` (the `sync-images.sh` default), and the 1.23.0 image manifests. The static TCI plugin-image examples below refer to legacy plugin artifacts; do not use those sample tags as the 1.23 platform bill of materials.
 
 All methods below perform registry-to-registry copies that stream raw layer blobs without local decompression. They preserve the original `BTYPE=01` headers.
 
